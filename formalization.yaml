@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Exact peak heights for doubling and decimal reversal"
+  description: >-
+    Start with 1 and repeatedly double the current integer or reverse its decimal digits.
+    How high must a path climb to reach 10^k + 1? We characterize every feasible
+    upper bound on the visited integers. Odd exponents are impossible. For every
+    even k at least 6, the least possible peak is (12*10^k + 410)*(10^k + 1).
+    The proof includes k = 0, 2 and 4, with peaks 2, 126250 and 1203220310.
+    It combines a necessary doubling, finite sets closed under allowed moves
+    or their inverses, and a uniform construction using variable decimal blocks.
+  authors: ["SzyMan1337"]
+  responsible_maintainers: ["SzyMan1337"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11A63", "05C38"]
+sources:
+  - title: "The exact least peak on a path from 1 to 10^k + 1 for every natural k"
+    type: original-proof
+    relationship: other
+    note: >-
+      The exact numerical threshold for complete paths is presented here.
+      No priority is claimed for reachability alone, the digit-count obstruction
+      or the use of variable gaps. The literature search cannot establish priority.
+  - title: "OEIS A385194, minimum steps under doubling and digit reversal"
+    authors: ["David Radcliffe"]
+    id: "OEIS:A385194"
+    location: "https://oeis.org/A385194"
+    type: "sequence entry"
+    relationship: background
+    note: "The same moves and initial vertex. We minimize the peak on one family of targets."
+  - title: "Generating numbers by repeated doubling and digit reversal"
+    id: "Math Stack Exchange 1586134"
+    location: "https://math.stackexchange.com/questions/1586134/generating-numbers-by-repeated-doubling-and-digit-reversal"
+    type: "web discussion"
+    relationship: background
+    note: "The 2015 discussion describes backward search and the targets 10001 and 1000001."
+  - title: "Left to Solve working notes on OEIS A385194"
+    location: "https://lefttosolve.com/p/oeis-a385194/agent.txt"
+    type: "research notes"
+    relationship: background
+    contributors:
+      - name: "ilpoli"
+        role: "Reported a sharp digit-count obstruction for backward escape on 11 December 2026 at 22:04."
+      - name: "wzwzwz9394"
+        role: "Reported reachability for admissible two-digit-block targets on 12 December 2026 at 02:11."
+    note: >-
+      These earlier reports overlap with the carry argument and the reachability
+      consequence. They were identified during the priority search after the
+      mathematical construction. Neither report is assumed by the proof.
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a385194.R1.lean"
+    relationship: independent
+    note: "A reduction of the general reachability question. No imports from that project."
+status:
+  scope: >-
+    Complete equivalence for all natural exponents and all inclusive caps.
+    General reachability and shortest path lengths for OEIS A385194 are outside the claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Peak.minimum_peak"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra"]
+      framework: "Codex in T3 Code"
+      tool_setup: >-
+        AI agents developed the argument and used Python and C++ searches to find
+        paths and obstructions. Python emitted Lean certificate data. A Codex agent
+        wrote the Lean proof and project files. Lean checks the certificates
+        using decide +kernel without relying on search code.
+      prompting_notes: >-
+        The human selected the project, requested independent checks and a
+        uniform proof, and directed formalization and preparation for Palomar.
+  spend_usd: "not tracked"
+  notes: >-
+    The agents generated the mathematical argument, code and explanatory text.
+    No independent human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    We use the decimal operations of A385194 with leading zeroes dropped after
+    reversal. We study exact peak height on the family 10^k + 1. We do not
+    settle the OEIS conjecture or assert formal equivalence to another Lean library.
+review:
+  status: "self-assessed"
+  reviewers: ["Three separate OpenAI GPT-6.3 Astra agent runs in Codex"]
+  notes: >-
+    The agents reviewed the earlier mathematical argument, barrier lemma and
+    certificates. The complete Lean formalization and the Palomar adaptation
+    followed that review. The development has been locally compiled and checked.
+    No external peer review or registry acceptance is claimed.
